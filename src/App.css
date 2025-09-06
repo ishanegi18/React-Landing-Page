@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+/* Base reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* { margin: 0; font-family: "Roboto", sans-serif;}
+
+/* Fluid sizing tokens */
+:root{
+  --container-max: 1200px;
+  --space-1: clamp(6px, 0.6vw, 10px);
+  --space-2: clamp(12px, 1.2vw, 20px);
+  --space-3: clamp(16px, 2vw, 28px);
+  --space-4: clamp(20px, 3vw, 40px);
+
+  /* Fluid type for hero heading */
+  --hero-h1: clamp(36px, 10vw, 108px);
+  --hero-lh: clamp(38px, 9.5vw, 102px);
+}
+
+/* Layout */
+.container{
+  width: min(100%, var(--container-max));
+  margin-inline: auto;
+  padding-inline: clamp(12px, 4vw, 32px); /* breathable edges on small screens */
+}
+
+/* Nav */
+nav{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 64px;       /* slightly shorter on mobile */
+  padding-block: var(--space-2);
+  gap: var(--space-2);
+}
+
+nav ul{
+  display: flex;
+  list-style: none;
+  gap: clamp(12px, 3vw, 25px);
+  flex-wrap: wrap;        /* avoids overflow on small widths */
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Buttons */
+button{
+  all: unset;
+  display: inline-block;  /* needed after unset */
+  cursor: pointer;
+  padding: 8px 16px;
+  min-height: 36px;       /* better touch target */
+  color: #000;
+  font-weight: 600;
+  border: 2px solid #000;
+  border-radius: 10px;
+  line-height: 1;
+}
+
+/* Hero */
+.hero{
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: calc(100svh - 72px); /* use svh for mobile browser UI */
+  padding-block: var(--space-4);
+}
+
+.hero h1{
+  font-weight: 800;
+  font-size: var(--hero-h1);
+  line-height: var(--hero-lh);
+}
+
+.hero p{
+  padding-block: var(--space-1);
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  color: gray;
+  max-width: 65ch;        /* comfortable measure */
+}
+
+.hero-btn{
+  padding-block: var(--space-2);
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;        /* no overflow on small screens */
+}
+
+/* ====== Breakpoints ====== */
+
+/* Tablets and down */
+@media (max-width: 1024px){
+  nav { min-height: 60px; }
+  .hero { gap: var(--space-3); }
+}
+
+/* Large phones & small tablets */
+@media (max-width: 768px){
+  nav{
+    flex-wrap: wrap;              /* allow brand + menu to wrap to new line */
+  }
+  nav ul{
+    width: 100%;
+    justify-content: flex-start;  /* move under brand */
+    gap: 16px;
+  }
+  .hero{
+    flex-direction: column;       /* stack content */
+    align-items: flex-start;
+    min-height: unset;            /* let content define height */
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px){
+  :root{
+    /* tighten just on very small screens */
+    --space-2: 12px;
+    --space-3: 16px;
+  }
+
+  button{
+    width: 100%;                  /* full-width CTAs feel better on tiny screens */
+    text-align: center;
+  }
+
+  .hero h1{
+    /* slightly denser heading on the tiniest screens */
+    line-height: 1.05;
+  }
+}
